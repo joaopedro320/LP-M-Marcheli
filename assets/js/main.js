@@ -39,11 +39,11 @@
   /* contador 33 */
   var cnt = $('[data-count]');
   if (cnt && 'IntersectionObserver' in window) {
-    var to = parseInt(cnt.getAttribute('data-count'), 10), done = false;
+    var to = parseInt(cnt.getAttribute('data-count'), 10), pre = cnt.getAttribute('data-prefix') || '', suf = cnt.getAttribute('data-suffix') || '+', done = false;
     new IntersectionObserver(function (en, ob) {
       if (en[0].isIntersecting && !done) {
         done = true; var t0 = performance.now();
-        (function step(t) { var p = Math.min((t - t0) / 1400, 1); cnt.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + '+'; if (p < 1) requestAnimationFrame(step); })(t0);
+        (function step(t) { var p = Math.min((t - t0) / 1400, 1); cnt.textContent = pre + Math.round(to * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); })(t0);
         ob.disconnect();
       }
     }, { threshold: 0.6 }).observe(cnt);
